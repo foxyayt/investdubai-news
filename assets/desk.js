@@ -86,29 +86,4 @@ if(missing){
  };
  el('#quotes').addEventListener('input',refresh);el('#quotes').addEventListener('reset',()=>setTimeout(refresh,0));refresh()
 }
-for(const pane of all('.booking .pane')){
- const slot=el('.remote',pane),buttons=all('button[data-travel]',pane);let timer;
- for(const btn of buttons){
-  btn.dataset.title=btn.textContent;
-  btn.onclick=()=>{
-   clearInterval(timer);
-   const closing=btn.getAttribute('aria-expanded')==='true';
-   buttons.forEach(b=>{b.textContent=b.dataset.title;b.setAttribute('aria-expanded','false')});
-   slot.replaceChildren();
-   if(closing)return;
-   btn.setAttribute('aria-expanded','true');btn.textContent=btn.dataset.title.replace('Load','Close');
-   const msg=document.createElement('p'),frame=document.createElement('div'),script=document.createElement('script');
-   msg.textContent='Loading partner search…';slot.append(msg,frame);
-   const fail=()=>{clearInterval(timer);msg.textContent='This search is unavailable. Use the partner link above or close and retry.'};
-   let tries=0;
-   timer=setInterval(()=>{
-    const iframe=el('iframe',frame);
-    if(iframe&&!iframe.title)iframe.title=btn.dataset.title.replace('Load','Search');
-    if(iframe||frame.innerText.trim()){msg.remove();clearInterval(timer)}
-    else if(++tries>65)fail()
-   },200);
-   script.src=btn.dataset.travel;script.referrerPolicy='no-referrer';script.async=true;script.onerror=fail;frame.append(script)
-  }
- }
-}
 })();

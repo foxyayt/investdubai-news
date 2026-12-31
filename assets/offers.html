@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Travel partner search</title><style>body{margin:0;color:#103955;font:16px Arial}main{display:flow-root}iframe{display:block;border:none;max-width:100%}</style></head><body><main></main><script>
+(()=>{
+ const listings={"7879": "https://tpwidg.com/content?currency=usd&trs=629502&shmarker=516419&show_hotels=true&powered_by=true&locale=en&searchUrl=www.aviasales.com%2Fsearch&primary_override=%23103955&color_button=%23103955&color_icons=%23103955&dark=%2309243c&light=%23FFFFFF&secondary=%23FFFFFF&special=%23C4C4C4&color_focused=%23103955&border_radius=5&plain=false&promo_id=7879&campaign_id=100", "3414": "https://tpwidg.com/content?currency=usd&trs=629502&shmarker=516419&locale=en&stops=any&show_hotels=true&powered_by=true&border_radius=5&plain=true&color_button=%23103955&color_button_text=%23FFFFFF&promo_id=3414&campaign_id=111", "2949": "https://tpwidg.com/content?currency=USD&trs=629502&shmarker=516419&locale=en&powered_by=true&border_radius=5&plain=true&show_logo=true&color_background=%2309243c&color_button=%23103955&color_text=%23ffffff&color_input_text=%23000000&color_button_text=%23FFFFFF&promo_id=2949&campaign_id=1", "8951": "https://tpwidg.com/content?trs=629502&shmarker=516419&locale=en&show_header=true&powered_by=true&campaign_id=627&promo_id=8951", "4480": "https://tpwidg.com/content?trs=629502&shmarker=516419&locale=en&powered_by=true&border_radius=5&plain=true&show_logo=true&color_background=%23f6f4ed&color_button=%23103955&color_text=%2309243c&color_input_text=%23000000&color_button_text=%23FFFFFF&promo_id=4480&campaign_id=10", "4850": "https://tpwidg.com/content?trs=629502&shmarker=516419&locale=en&powered_by=true&campaign_id=172&promo_id=4850", "8588": "https://tpwidg.com/content?trs=629502&shmarker=516419&locale=en&powered_by=true&color_button=%23103955&color_focused=%23103955&secondary=%23FFFFFF&dark=%2309243c&light=%23FFFFFF&special=%23C4C4C4&border_radius=5&plain=false&no_labels=true&promo_id=8588&campaign_id=541"};
+ const key=location.hash.slice(1);
+ if(!Object.hasOwn(listings,key))return;
+ const box=document.querySelector('main');
+ const report=data=>parent.postMessage({type:'air-offer',...data},location.origin);
+ const measure=()=>{const height=Math.ceil(box.getBoundingClientRect().height);if(height>35)report({height})};
+ new ResizeObserver(measure).observe(box);
+ const script=document.createElement('script');
+ script.src=listings[key];script.async=true;script.charset='utf-8';
+ script.referrerPolicy='no-referrer';script.onerror=()=>report({error:true});
+ box.append(script);
+})();
+</script></body></html>
